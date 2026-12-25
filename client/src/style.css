@@ -1,0 +1,126 @@
+@import './dashboard.css';
+
+:root {
+  font-family: 'Manrope Variable', sans-serif;
+  font-size: 15px;
+  --bg: #f7f8fc;
+  --surface: #fff;
+  --ink: #19192f;
+  --muted: #65697e;
+  --border: #dfe1ec;
+  --accent: #6547e9;
+  --soft: #efebff;
+  --red: #c23651;
+  --green: #158266;
+  --amber: #a15c05;
+  --blue: #346bc8;
+  --shadow: 0 4px 15px #25245506;
+  color: var(--ink);
+  background: var(--bg);
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #11121e;
+  --surface: #1c1d2e;
+  --ink: #f5f4ff;
+  --muted: #b5b6cb;
+  --border: #393b51;
+  --accent: #b3a4ff;
+  --soft: #342e54;
+  --red: #ff8ba0;
+  --green: #60d9ae;
+  --amber: #ffc677;
+  --blue: #92baff;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+h1,h2,h3,.brand { letter-spacing: -.04em; font-weight: 800 }
+h2 { font-size: 1.22rem }
+p, small { color: var(--muted); line-height: 1.65 }
+a { color: var(--accent); font-weight: 800; text-decoration: none }
+a:hover { text-decoration: underline }
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-width: 0;
+  padding: 11px 13px;
+}
+button, .brand, .field { display: flex; align-items: center; gap: 10px }
+button {
+  justify-content: center;
+  cursor: pointer;
+  font-size: .93rem;
+  font-weight: 700;
+  transition: background .18s, box-shadow .18s;
+}
+button:hover { background: var(--bg); color: var(--accent) }
+button:disabled { cursor: wait; opacity: .6 }
+.lucide { width: 19px; height: 19px; flex: none; stroke-width: 1.85 }
+.icon { background: transparent; border: none; padding: 8px; color: var(--muted) }
+.theme { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); color: var(--ink) }
+.primary { background: #6547e9; color: white; border: none; box-shadow: 0 5px 12px #6041df26; padding: 13px 19px }
+.primary:hover { background: #5435d2; color: white; box-shadow: 0 6px 18px #6041df40 }
+label { display: block; font-size: .93rem; font-weight: 700; min-width: 0 }
+input, textarea, select { font-weight: 500; font-size: .96rem }
+input, textarea, label select { display: block; width: 100%; margin-top: 8px }
+input::placeholder { color: var(--muted); opacity: .8 }
+select { cursor: pointer }
+.field { border: 1px solid var(--border); border-radius: 11px; padding: 0 14px; color: var(--muted); font-weight: 500 }
+.field input { border: none; outline: none; color: var(--ink); background: transparent; margin: 0; padding: 0; height: 42px }
+.field:focus-within, input:not(.field input):focus, textarea:focus, select:focus {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--soft);
+}
+.error { color: var(--red); font-size: .93rem; margin-top: 12px }
+.brand { font-size: 1.55rem; letter-spacing: -.05em }
+.auth { display: grid; grid-template-columns: 49% 51%; min-height: 100dvh; background: var(--surface) }
+.intro {
+  background: linear-gradient(#f4f1ff, #e6dfff 53%, #f7e5fb 77%, #cec4fa);
+  position: relative;
+  overflow: hidden;
+  min-height: 680px;
+}
+.intro .brand { position: absolute; top: 5%; left: 8% }
+.pitch { position: absolute; top: 19%; width: 100%; text-align: center; z-index: 1 }
+.pitch h1 { font-size: clamp(38px, 4.1vw, 74px); line-height: 1.12; letter-spacing: -.058em }
+.pitch span { color: var(--accent) }
+.pitch p { font-size: clamp(15px, 1.25vw, 21px); margin-top: 20px; color: #575571; font-weight: 500 }
+.scene { position: absolute; bottom: -1px; width: 100%; height: 51%; left: 0 }
+[data-theme=dark] .intro { background: linear-gradient(#222039, #383066 60%, #946dac) }
+[data-theme=dark] .scene { filter: brightness(.77) }
+[data-theme=dark] .pitch p { color: var(--muted) }
+.access { position: relative; display: grid; place-items: center; padding: 95px 38px }
+.access .theme { position: absolute; right: 6%; top: 5% }
+.access form { width: min(100%, 412px) }
+.access h2 { font-size: clamp(2rem, 2.65vw, 3rem); letter-spacing: -.05em }
+.access h2 + p { margin: 8px 0 34px; font-size: 1.05rem }
+.access label { margin-top: 22px }
+.access .field { margin-top: 9px; gap: 12px }
+.access .field input { height: 51px; font-size: 1rem }
+.access .field button { margin-right: -7px }
+.access .primary { margin: 28px 0 24px; width: 100%; font-size: 1rem; height: 52px }
+.switch { text-align: center; font-size: .96rem; color: var(--muted); font-weight: 500 }
+.toast { position: fixed; z-index: 2; bottom: 24px; left: 50%; transform: translateX(-50%); color: white; background: #28233e; border-radius: 12px; padding: 15px 22px; box-shadow: var(--shadow); width: max-content; max-width: 92vw }
+.toast.danger { background: #ab2942 }
+@media (min-width: 801px) and (max-aspect-ratio: 5/4) {
+  .scene { height: 42% }
+  .pitch { top: 24% }
+}
+@media (max-height: 835px) and (min-width: 801px) {
+  .pitch { top: 16% }
+  .pitch h1 { font-size: min(4.2vw, 6.3vh) }
+  .pitch p { margin-top: 14px; font-size: 16px }
+}
+@media (max-width: 800px) {
+  .auth { display: flex; flex-direction: column }
+  .intro { min-height: 0; height: clamp(180px, 28dvh, 260px) }
+  .intro .brand { top: 22px; left: 6%; font-size: 1.3rem }
+  .scene { height: 78%; width: 100% }
+  .pitch { display: none }
+  .access { padding: 36px 6%; flex: 1; position: static }
+  .access .theme { top: 21px; border-color: transparent; background: var(--surface) }
+  .access h2 + p { margin-bottom: 23px }
+  .access input { font-size: 16px }
+}
