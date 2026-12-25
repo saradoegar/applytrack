@@ -107,6 +107,14 @@ The automated test starts a temporary local MongoDB instance, uses random creden
 
 ![ApplyTrack board view](screenshots/board.png)
 
+### Sign in
+
+![ApplyTrack sign in](screenshots/login.png)
+
+### Dark mode
+
+![ApplyTrack dark mode](screenshots/dark-mode.png)
+
 ## API endpoints
 
 Use JSON request bodies. Protected endpoints expect `Authorization: Bearer <token>`.
