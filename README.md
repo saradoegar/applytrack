@@ -99,7 +99,13 @@ The automated test starts a temporary local MongoDB instance, uses random creden
 
 ## Screenshots
 
-The `screenshots/` directory is reserved for screenshots of login, the dashboard, the board and the mobile layout. Use sample data to avoid exposing personal details.
+### Dashboard
+
+![ApplyTrack dashboard](screenshots/dashboard.png)
+
+### Board view
+
+![ApplyTrack board view](screenshots/board.png)
 
 ## API endpoints
 
@@ -145,4 +151,32 @@ Errors have a `message` field. Common codes include 400 for invalid input, 401 f
 
 ## AI Development Experience (Code0)
 
-_Placeholder for the project author to complete._
+I used the Code0 (CodeZero) VS Code extension during development to understand, review and test this project. Code0 was connected through the GitHub Copilot CLI provider. The activities below are the actual tasks I gave Code0, what it helped with, what I independently verified in the running application, and the outcome.
+
+### 1. Understanding the authentication flow
+
+- **Task given to Code0:** Explain the authentication flow in simple steps: register, login, JWT, password hashing, and how each user only sees their own applications, naming the exact files involved.
+- **How Code0 helped:** It traced the flow through `client/src/Auth.jsx`, `client/src/api.js`, `server/routes/auth.js`, `server/middleware/auth.js`, `server/models/User.js` and `server/routes/applications.js`. It explained that passwords are hashed with `bcrypt.hash(password, 12)`, checked at login with `bcrypt.compare`, and never stored as plain text. It also showed that every application stores a required `user` reference, application routes use `requireUser`, and queries are scoped with `{ user: req.user.id }`, so another account's application ID returns 404 instead of revealing the record.
+- **What I independently verified:** I registered and signed in through the UI, refreshed into my own dashboard, added an application, and confirmed the dashboard showed only my data with the correct status count and deadline.
+- **Outcome:** I can explain the register, login, JWT and per-user data isolation flow and where each part lives in the code.
+
+### 2. Reviewing validation and error handling
+
+- **Task given to Code0:** Review where required fields, email, password, dates, links, status, priority and work type are validated on the frontend and backend, which HTTP status codes are returned, and which gaps I should test manually.
+- **How Code0 helped:** It mapped the frontend form constraints against the server schemas and the error middleware in `server/middleware/errors.js`, and summarised the JSON `message` error format and status codes such as 400 for invalid input, 401 for failed authentication, 404 for unavailable records and 409 for a duplicate email. It also listed manual test gaps not covered explicitly by `server/api.test.js`, including invalid enum values, malformed or cross-protocol job links, impossible dates, malformed application IDs and cross-account access.
+- **What I independently verified:** I used the add-application form with its required company and role fields, saved valid applications, and checked that the dashboard counts and deadline badges updated correctly.
+- **Outcome:** I have a concrete manual testing list for validation and error cases, and I understand which checks happen in the browser and which are enforced again by the API and database schema.
+
+### 3. Checking dashboard statistics and deadline logic
+
+- **Task given to Code0:** Explain how dashboard statistics, upcoming deadlines and overdue deadlines are calculated, which statuses count as finished, how dates are compared, and which exact manual tests verify the counts after adding, editing, moving status and deleting.
+- **How Code0 helped:** It explained the statistics and deadline rules, including that Offer and Rejected are treated as finished, and gave step-by-step manual tests with expected counts for adding applications, moving them between statuses, deleting them and checking list limits.
+- **What I independently verified:** I added two applications with different statuses and deadlines and confirmed the dashboard showed Total applications 2, Applied 1, Assessment 1, and upcoming deadlines of 5 days and 14 days. I also switched between list and board views and searched for a company name to confirm filtering worked.
+- **Outcome:** The dashboard numbers matched my manual expectations, and I can explain how status counts and deadline badges are produced.
+
+### 4. Final pre-submission review
+
+- **Task given to Code0:** Do a final pre-submission review: check `.gitignore` and env examples for secret safety, README completeness for a public GitHub submission, and any obvious bug or missing test that could break register, login, CRUD, search, filter, board view or dark mode, listing findings by severity and what to verify manually before pushing.
+- **How Code0 helped:** It inspected the tracked files, ignore coverage, setup instructions and the most failure-prone UI and API paths, and ran repository checks including Git status and the test command as part of the review.
+- **What I independently verified:** I confirmed the real `.env` file is ignored by Git, `server/.env.example` contains variable names only, the README documents setup, run instructions, API endpoints, limitations and screenshots, and I manually tested sign-in, adding applications, search, board view and theme switching in the running app.
+- **Outcome:** The repository was prepared for a public push without committing secrets, with screenshots and this Code0 activity log added to the README.
